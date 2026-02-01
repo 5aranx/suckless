@@ -81,10 +81,13 @@ static const char *vol_up[]   = { "pamixer", "--increase", "1", NULL };
 static const char *vol_down[] = { "pamixer", "--decrease", "1", NULL };
 static const char *vol_mute[] = { "pamixer", "--toggle-mute", NULL };
 static const char *redshift_toggle[] = { "redshift", "-x", "&&", "redshift", "-l", "30.7363:76.7884", NULL };
+static const char *rotatescreencmd[]  = { "/home/think/.local/bin/toggle-rotate", NULL };
+
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_z,      spawn,          {.v = dmenucmd } },
   { MODKEY,                       XK_n,      spawn,          SHCMD("st -e newsboat") },
+  { MODKEY,                       XK_o,      spawn,          {.v = rotatescreencmd } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
   { MODKEY|ShiftMask,             XK_Return, spawn,          {.v = (const char*[]){ "kitty", NULL } } },
   { MODKEY,                       XK_p,      spawn,          {.v = (const char*[]){ "zen-browser", NULL } } },
@@ -105,6 +108,8 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
 	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },
 	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
+/*                          applications                     */
+  { MODKEY|ShiftMask,             XK_i,      spawn,          SHCMD("~/Applications/Inkscape-ebf0e94-x86_64.AppImage")},
 /*                          scripts                            */
   { MODKEY,                       XK_u,      spawn,          SHCMD("~/scripts/open-url.sh") },
   { MODKEY,                       XK_w,      spawn,          SHCMD("~/.local/bin/dwmstyle") },
